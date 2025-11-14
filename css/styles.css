@@ -1,0 +1,201 @@
+/* Estilos globales y variables de color (paleta con mayor contraste) */
+:root {
+  --bg: #eefafb;        /* fondo general: claro con tinte cyan */
+  --surface: #ffffff;   /* superficies blancas (secciones, tarjetas) */
+  --muted: #cdeeea;     /* tonos suaves pero más distinguibles */
+  --card: #9fe6df;      /* fondo de tarjetas: más saturado para destacar */
+  --text: #013033;      /* color principal del texto: muy oscuro para buen contraste */
+  --dark: #012627;      /* color oscuro para header/footer/nav (más profundo) */
+  --accent: #ff4c2e;    /* color de acento: coral vivo para llamadas a la acción */
+  --border: #38b2aa;    /* color de bordes: más visible */
+}
+
+/* ---------- Estilos generales y tipografía ---------- */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+section {
+  margin-bottom: 40px;
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(1,38,39,0.06);
+  border: 1px solid rgba(1,38,39,0.05);
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* ---------- EJERCICIO 1: Contenedor Flex Básico ---------- */
+.ej1-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px;
+  border: 2px solid var(--border);
+  background: linear-gradient(180deg, var(--muted), transparent);
+  border-radius: 6px;
+}
+
+.ej1-container div {
+  background-color: var(--card);
+  padding: 10px;
+  border-radius: 4px;
+  color: var(--dark);
+}
+
+/* ---------- EJERCICIO 2: Dirección de Flex y Wrap ---------- */
+.ej2-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 2px solid var(--border);
+  padding: 12px;
+  background: transparent;
+}
+
+/* Usar la variable --card para consistencia y contraste */
+.ej2-container div {
+  background-color: var(--card);
+  padding: 20px;
+  flex: 1 1 100px;
+  text-align: center;
+  border-radius: 6px;
+  color: var(--dark);
+}
+
+@media (max-width: 600px) {
+  .ej2-container {
+    flex-direction: column;
+  }
+}
+
+/* ---------- EJERCICIO 3: Menú Responsive ---------- */
+nav {
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--dark);
+  color: #ffffff;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+/* Hover accesible: color de acento más visible y leve sombra */
+nav a:hover {
+  background-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Nav móvil: apilar enlaces y full-width para mejor touch target */
+@media (max-width: 500px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- EJERCICIO 4: Tarjetas Flexibles ---------- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 14px;
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid rgba(1,38,39,0.06);
+  border-radius: 10px;
+  flex: 1 1 200px;
+  max-width: 320px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(1,38,39,0.04);
+  color: var(--dark);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+/* ---------- EJERCICIO 5: Layout Completo ---------- */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  border: 2px solid var(--border);
+  background: linear-gradient(180deg, rgba(1,38,39,0.02), transparent);
+}
+
+header, footer {
+  background-color: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  height: 80px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  padding: 16px;
+  background: transparent;
+}
+
+aside {
+  background-color: var(--muted);
+  width: 220px;
+  flex-shrink: 0;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(1,38,39,0.03);
+  color: var(--dark);
+}
+
+section.main-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #f7ffff;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  main {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+  }
+}
+
+/* ---------- Notas adicionales ---------- */
+/* Si quieres aún más contraste, sube el valor de --accent o oscurece --dark */

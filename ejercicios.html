@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 8 Ej1</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <section>
+    <h2>Ejercicio 1: Contenedor Flex Básico</h2>
+    <p>
+      Objetivo: entender el comportamiento básico de un contenedor flex. Por defecto un contenedor con <code>display:flex</code>
+      dispone sus elementos en fila (<code>flex-direction: row</code>) y no envuelve su contenido (<code>flex-wrap: nowrap</code>).
+      Practica cambiando <code>justify-content</code> para alinear en el eje principal y <code>align-items</code> para alinear en el eje transversal.
+    </p>
+    <div class="ej1-container">
+      <div>Elemento 1</div>
+      <div>Elemento 2</div>
+      <div>Elemento 3</div>
+      <div>Elemento 4</div>
+      <div>Elemento 5</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejercicio 2: Dirección de Flex y Wrap</h2>
+    <p>
+      Objetivo: experimentar con la dirección y el ajuste de línea. Propiedades clave:
+      <ul>
+        <li><code>flex-direction</code>: controla la dirección (row, column, row-reverse, column-reverse).</li>
+        <li><code>flex-wrap</code>: permite que los elementos pasen a la siguiente línea (<code>wrap</code>), importante en pantallas pequeñas.</li>
+      </ul>
+      Comprueba cómo cambia el flujo al aplicar <code>flex-direction: column</code> o <code>flex-wrap: wrap</code>.
+    </p>
+    <div class="ej2-container">
+      <div>A</div>
+      <div>B</div>
+      <div>C</div>
+      <div>D</div>
+      <div>E</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejercicio 3: Menú Responsive</h2>
+    <p>
+      Objetivo: crear una barra de navegación que se adapte a diferentes anchos. Usar flex para distribuir los enlaces horizontalmente
+      y combinar con media queries para cambiar el diseño en móviles (por ejemplo, convertir en columna o un menú hamburguesa).
+      Recomendación: añadir <code>role="navigation"</code> y <code>aria-label</code> para accesibilidad.
+    </p>
+    <nav role="navigation" aria-label="Menú principal">
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Blog</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </section>
+
+  <section>
+    <h2>Ejercicio 4: Tarjetas Flexibles</h2>
+    <p>
+      Objetivo: mostrar tarjetas que se adaptan al ancho disponible. Cada tarjeta puede usar <code>flex: 1 1 250px</code>
+      para crecer y reducirse, manteniendo un ancho mínimo. Las imágenes deben ser responsivas (por ejemplo, <code>max-width:100%</code>).
+      Este patrón es útil para galerías y listas de productos.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600357077527-930ccbaf7773?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z2F0aXRvc3xlbnwwfHwwfHx8MA%3D%3D" alt="gato sentado">
+        <h3>Título 1</h3>
+        <p>Una tarjeta con imagen y texto descriptivo. Ideal para mostrar contenido visual con resumen breve.</p>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfdRwmdvqNZ-Ee5vVFp_PgXAC6RW4yymdB8g&s" alt="gato mirando">
+        <h3>Título 2</h3>
+        <p>Las tarjetas deben ser accesibles: usar texto alternativo en imágenes y estructura semántica clara.</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/61/0e/eb/610eeb2783b038cf45527b359de291f4.jpg" alt="gato en reposo">
+        <h3>Título 3</h3>
+        <p>Configura tamaños relativos para que las tarjetas se reorganicen automáticamente en distintos anchos de pantalla.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejercicio 5: Layout Completo</h2>
+    <p>
+      Objetivo: construir un layout clásico con header, sidebar fijo y contenido principal flexible. Patrón recomendable:
+      <ul>
+        <li>Header y footer con ancho 100%.</li>
+        <li>Sidebar con ancho fijo (ej. 200px) y el contenido principal usando flex para ocupar el resto.</li>
+        <li>Usar <code>min-width</code> y media queries para cambiar el orden en pantallas pequeñas.</li>
+      </ul>
+      Ejemplo de comportamiento: sidebar fijo de 200px y el área principal se adapta al espacio restante.
+    </p>
+    <div class="layout">
+      <header>HEADER</header>
+      <main>
+        <aside>SIDEBAR<br>(200px fijo)</aside>
+        <section class="main-content">MAIN<br>(flexible)</section>
+      </main>
+      <footer>FOOTER</footer>
+    </div>
+  </section>
+
+</body>
+</html>
